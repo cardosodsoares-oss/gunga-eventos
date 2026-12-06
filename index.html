@@ -96,7 +96,7 @@ function openContributionMenu(e){
  if(eventReadOnly||!(perms.canManage||perms.canTreasury))return;
  const box=$('contributionMenuCards');box.replaceChildren();
  const pixAdmin=$('eventContributionPixAdmin');
- pixAdmin.dataset.eventId=e.id;pixAdmin.classList.toggle('hidden',readOnly||!eventPermissions.get(e.id)?.canManage);
+ pixAdmin.dataset.eventId=e.id;pixAdmin.classList.toggle('hidden',eventReadOnly||!perms.canManage);
  if(!pixAdmin.classList.contains('hidden')){
    $('eventContributionPixCode').value='';
    clearMessage('eventContributionPixMsg');
